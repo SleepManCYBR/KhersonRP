@@ -211,9 +211,6 @@ footer b{color:#6b45e8}
   footer{padding:70px 12px 22px;font-size:.7rem}
 }
 
-.snowcap{position:absolute;top:-16px;left:-3px;width:calc(100% + 6px);height:44px;z-index:3;pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-.snowcap:active{cursor:grabbing}
+.snowcap{position:absolute;top:-16px;left:-3px;width:calc(100% + 6px);height:44px;z-index:3;pointer-events:none}
 .rules-grid{position:relative;z-index:60}
 .rule-btn{user-select:none;-webkit-user-select:none}
-
-#fall{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none}
