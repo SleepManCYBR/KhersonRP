@@ -214,3 +214,5 @@ footer b{color:#6b45e8}
 .snowcap{position:absolute;top:-16px;left:-3px;width:calc(100% + 6px);height:44px;z-index:3;pointer-events:none}
 .rules-grid{position:relative;z-index:60}
 .rule-btn{user-select:none;-webkit-user-select:none}
+
+.soon{grid-column:1/-1;text-align:center;color:var(--ink-dim);padding:70px 20px;font-weight:700;letter-spacing:1px}
