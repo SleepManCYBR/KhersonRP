@@ -216,3 +216,19 @@ footer b{color:#6b45e8}
 .rule-btn{user-select:none;-webkit-user-select:none}
 
 .soon{grid-column:1/-1;text-align:center;color:var(--ink-dim);padding:70px 20px;font-weight:700;letter-spacing:1px}
+
+/* вкладка RP: примечание к главе и статьи без наказания */
+.chapter-note{margin-bottom:14px;padding:12px 15px;border-radius:12px;border:1px dashed var(--line-strong);background:rgba(138,99,255,.07);color:var(--ink);font-size:.92rem;line-height:1.6}
+.item p:last-child{margin-bottom:0}
+
+/* красная плашка «правила в разработке» */
+.dev-note{position:relative;z-index:60;display:flex;align-items:center;justify-content:center;gap:10px;max-width:1068px;margin:84px auto 12px;width:calc(100% - 20px);padding:12px 16px;border-radius:14px;background:rgba(255,46,79,.14);border:1.5px solid rgba(255,46,79,.82);box-shadow:0 0 16px rgba(255,46,79,.24);color:#ff6b81;font-weight:700;font-size:.9rem;line-height:1.45;text-align:center}
+.dev-note i{flex:none;font-size:1.05rem}
+.dev-note+.controls{margin-top:0}
+@media(max-width:680px){.dev-note{margin-top:70px}}
+
+/* сугроб всегда прибит ко дну: на высоком экране подвал уезжает вниз, на низком идёт после правил */
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+body>.controls,body>.rules-grid,body>.empty{width:100%}
+body>footer{margin-top:auto;flex-shrink:0}
+body>.dev-note,body>.controls,body>.rules-grid{flex-shrink:0}
