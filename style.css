@@ -50,34 +50,38 @@ body::before{
 
 .controls{position:relative;z-index:50;max-width:1100px;margin:84px auto 0;padding:0 16px}
 .controls-inner{
-  display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:10px;border-radius:18px;
+  display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:10px;border-radius:18px;
   background:linear-gradient(180deg, rgba(12,11,17,.92), rgba(15,13,22,.82));
   border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.55);animation:dropIn .25s .05s both;
 }
-.search{flex:1;min-width:220px;position:relative;display:flex;align-items:center}
+.search{flex:1 1 240px;min-width:200px;position:relative;display:flex;align-items:center}
 .search i{position:absolute;left:16px;color:var(--violet);font-size:1rem}
 .search input{width:100%;padding:11px 16px 11px 42px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--ink);font-family:'Manrope',sans-serif;font-size:1rem;outline:none;transition:.15s}
 .search input::placeholder{color:var(--ink-dim)}
 .search input:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(138,99,255,.2)}
 
-.filters{position:relative;display:flex;gap:8px;padding:3px;border-radius:16px}
+.filters{
+  position:relative;display:inline-flex;align-items:center;flex-wrap:nowrap;gap:4px;padding:4px;border-radius:14px;
+  overflow:hidden;flex-shrink:0;max-width:100%;
+  background:rgba(255,255,255,.03);border:1px solid var(--line);
+}
 .chip-pill{
-  position:absolute;top:3px;left:0;height:calc(100% - 6px);border-radius:13px;z-index:0;
+  position:absolute;top:4px;left:0;height:calc(100% - 8px);border-radius:10px;z-index:0;
   background:linear-gradient(92deg,var(--violet),var(--violet-soft));
-  box-shadow:0 0 18px var(--violet-glow);
-  transform:translateX(0);width:0;
-  transition:transform .2s cubic-bezier(.4,0,.2,1), width .2s cubic-bezier(.4,0,.2,1);
+  box-shadow:0 2px 12px rgba(138,99,255,.45);
+  transform:translateX(0);width:0;pointer-events:none;
+  transition:transform .22s cubic-bezier(.4,0,.2,1), width .22s cubic-bezier(.4,0,.2,1);
 }
 .chip{
-  position:relative;z-index:1;padding:10px 16px;border-radius:12px;cursor:pointer;
-  font-weight:800;letter-spacing:.4px;font-size:.88rem;white-space:nowrap;
-  background:transparent;border:1px solid var(--line);color:var(--ink-dim);
-  transition:color .15s ease, border-color .15s ease;
+  position:relative;z-index:1;padding:9px 14px;border-radius:10px;cursor:pointer;
+  font-weight:800;letter-spacing:.3px;font-size:.86rem;white-space:nowrap;
+  background:transparent;border:none;color:var(--ink-dim);
+  transition:color .16s ease;
 }
 .chip:hover{color:var(--ink)}
-.chip.active{color:#000;border-color:transparent}
+.chip.active{color:#0d0b14}
 
-.rules-grid{max-width:1100px;margin:0 auto 40px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fill, minmax(290px,1fr));gap:22px 12px;padding-top:22px;min-height:45vh}
+.rules-grid{max-width:1100px;margin:0 auto 40px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fill, minmax(290px,1fr));align-content:start;gap:22px 12px;padding-top:22px;min-height:45vh}
 .rule-btn{
   position:relative;cursor:pointer;display:flex;align-items:center;gap:14px;padding:14px 18px;min-height:78px;padding-top:20px;
   border-radius:16px;background:linear-gradient(135deg, rgba(28,20,42,.92), rgba(14,12,20,.94));border:1px solid var(--line);
@@ -118,11 +122,14 @@ body::before{
 }
 .item.in{opacity:1;animation:itemReveal .22s ease backwards}
 .item:hover{border-color:rgba(138,99,255,.7);box-shadow:0 12px 30px rgba(138,99,255,.18)}
-.item h4{font-family:'Unbounded',sans-serif;font-weight:700;color:var(--violet);font-size:.95rem;margin-bottom:6px}
-.item p{line-height:1.65;color:var(--ink);margin-bottom:12px;font-size:.96rem}
+.item h4{font-family:'Unbounded',sans-serif;font-weight:700;color:var(--violet);font-size:.95rem;margin-bottom:6px;line-height:1.35}
+.item h4 .item-title{color:#f3f1fc;font-weight:600}
+.item p{line-height:1.65;color:var(--ink);margin-bottom:12px;font-size:.96rem;white-space:pre-line}
 .expl{margin-bottom:14px}
 .expl-label{display:block;font-family:'Unbounded',sans-serif;font-weight:700;font-size:.68rem;letter-spacing:2px;color:var(--violet-soft);margin-bottom:7px;opacity:.85}
-.expl-body{min-height:44px;padding:11px 14px;border-radius:12px;border:1px dashed var(--line-strong);background:rgba(138,99,255,.05);color:var(--ink-dim);font-size:.95rem;line-height:1.6}
+.expl-body{min-height:44px;padding:11px 14px;border-radius:12px;border:1px dashed var(--line-strong);background:rgba(138,99,255,.05);color:var(--ink-dim);font-size:.95rem;line-height:1.6;white-space:pre-line}
+.expl.how .expl-label{color:#6ee7b7}
+.expl.how .expl-body{border-color:rgba(52,211,153,.45);background:rgba(16,185,129,.06);color:#c7f5e2}
 .penalty{display:inline-block;font-weight:900;font-size:.78rem;letter-spacing:.3px;padding:8px 13px;border-radius:10px;font-family:'Unbounded',sans-serif;line-height:1.5}
 .penalty.fine{color:var(--fine);border:1.5px solid rgba(255,176,32,.78);box-shadow:0 0 12px rgba(255,176,32,.2)}
 .penalty.severe{color:var(--severe);border:1.5px solid rgba(255,46,79,.82);box-shadow:0 0 12px rgba(255,46,79,.24)}
@@ -187,8 +194,8 @@ footer b{color:#6b45e8}
   .controls{margin-top:70px;padding:0 10px}
   .controls-inner{flex-direction:column;align-items:stretch;gap:10px;padding:10px}
   .search{min-width:0}
-  .filters{width:100%;gap:6px}
-  .chip{flex:1;text-align:center;padding:10px 6px}
+  .filters{width:100%;gap:4px;padding:4px}
+  .chip{flex:1 1 auto;min-width:0;text-align:center;padding:9px 8px;font-size:.78rem}
   .rules-grid{grid-template-columns:1fr;gap:24px;padding:20px 10px 0;margin-bottom:30px}
   .rule-btn{gap:12px;padding:12px 14px;min-height:68px}
   .rule-btn .num{min-width:40px;height:40px;font-size:1.05rem;border-radius:11px}
@@ -218,7 +225,7 @@ footer b{color:#6b45e8}
 .soon{grid-column:1/-1;text-align:center;color:var(--ink-dim);padding:70px 20px;font-weight:700;letter-spacing:1px}
 
 /* вкладка RP: примечание к главе и статьи без наказания */
-.chapter-note{margin-bottom:14px;padding:12px 15px;border-radius:12px;border:1px dashed var(--line-strong);background:rgba(138,99,255,.07);color:var(--ink);font-size:.92rem;line-height:1.6}
+.chapter-note{margin-bottom:14px;padding:12px 15px;border-radius:12px;border:1px dashed var(--line-strong);background:rgba(138,99,255,.07);color:var(--ink);font-size:.92rem;line-height:1.6;white-space:pre-line}
 .item p:last-child{margin-bottom:0}
 
 /* красная плашка «правила в разработке» */
